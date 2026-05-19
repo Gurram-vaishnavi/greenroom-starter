@@ -29,7 +29,7 @@ import {
 } from "@/lib/format";
 import type { Settlement, Recoup } from "@/db/schema";
 import { Logomark } from "@/components/brand/logo";
-// import { SettlementConfidenceCheck } from "@/components/SettlementConfidenceCheck";
+import { SettlementConfidenceCheck } from "@/components/SettlementConfidenceCheck";
 
 const RECOUP_LABELS: Record<Recoup["category"], string> = {
   marketing: "Marketing",
@@ -123,17 +123,12 @@ export default async function SettlePage({
         </div>
       )}
 
-      {settlement && (
+         {settlement && (
         <LifecycleBar settlement={settlement} disputedRecoups={disputedRecoups.length} />
       )}
 
-      <div className="space-y-6 mt-6">
-            {/* {settlement && (
-        <LifecycleBar settlement={settlement} disputedRecoups={disputedRecoups.length} />
-      )}
-
-      <div className="mt-6"> */}
-        {/* <SettlementConfidenceCheck
+      <div className="mt-6">
+        <SettlementConfidenceCheck
           show={show}
           artist={artist}
           deal={deal}
@@ -146,7 +141,8 @@ export default async function SettlePage({
         />
       </div>
 
-      <div className="space-y-6 mt-6"> */}
+      <div className="space-y-6 mt-6">
+            
         {!calc.supported ? (
           <UnsupportedDeal
             dealType={calc.dealType}
